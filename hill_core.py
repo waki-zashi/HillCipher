@@ -9,7 +9,7 @@ Matrix = list[list[int]]
 Vector = list[int]
 
 
-def clean_text(text):
+def clean_text(text) -> str:
     result = ""
 
     for char in text.upper():
@@ -19,15 +19,15 @@ def clean_text(text):
     return result
 
 
-def text_to_nums(text):
+def text_to_nums(text) -> Vector:
     return [ALPHABET.index(char) for char in text]
 
 
-def nums_to_text(nums):
+def nums_to_text(nums) -> str:
     return "".join(ALPHABET[num % MOD] for num in nums)
 
 
-def pad_text(text):
+def pad_text(text) -> str:
     text = clean_text(text)
 
     while len(text) % BLOCK_SIZE != 0:
@@ -36,7 +36,7 @@ def pad_text(text):
     return text
 
 
-def split_into_blocks(nums) -> list[list[int]]:
+def split_into_blocks(nums) -> list[Vector]:
     return [nums[i:i + BLOCK_SIZE] for i in range(0, len(nums), BLOCK_SIZE)]
 
 
@@ -47,7 +47,7 @@ def gcd(a, b) -> int:
     return abs(a)
 
 
-def extended_gcd(a, b) -> (int, int, int):
+def extended_gcd(a, b) -> tuple(int, int, int):
     if b == 0:
         return a, 1, 0
 
@@ -66,7 +66,7 @@ def mod_inverse(a, mod=MOD) -> int:
     return x % mod
 
 
-def matrix_vector_multiply(matrix, vector) -> list[int]:
+def matrix_vector_multiply(matrix, vector) -> Vector:
     result = []
 
     for row in matrix:
@@ -78,7 +78,7 @@ def matrix_vector_multiply(matrix, vector) -> list[int]:
     return result
 
 
-def matrix_multiply(a, b):
+def matrix_multiply(a, b) -> Matrix:
     n = len(a)
     result = [[0] * n for _ in range(n)]
 
@@ -103,7 +103,7 @@ def is_invertable_matrix(matrix) -> bool:
     return gcd(det, MOD) == 1
 
 
-def inverse_matrix_3x3(m):
+def inverse_matrix_3x3(m) -> Matrix:
     det = determinant3x3(m) % MOD
 
     if gcd(det, MOD) != 1:
@@ -111,23 +111,17 @@ def inverse_matrix_3x3(m):
 
     det_inv = mod_inverse(det)
 
-    cof = [
-        [
-            m[1][1] * m[2][2] - m[1][2] * m[2][1],
-            -(m[1][0] * m[2][2] - m[1][2] * m[2][0]),
-            m[1][0] * m[2][1] - m[1][1] * m[2][0],
-        ],
-        [
-            -(m[0][1] * m[2][2] - m[0][2] * m[2][1]),
-            m[0][0] * m[2][2] - m[0][2] * m[2][0],
-            -(m[0][0] * m[2][1] - m[0][1] * m[2][0]),
-        ],
-        [
-            m[0][1] * m[1][2] - m[0][2] * m[1][1],
-            -(m[0][0] * m[1][2] - m[0][2] * m[1][0]),
-            m[0][0] * m[1][1] - m[0][1] * m[1][0],
-        ],
-    ]
+    cof = [[m[1][1] * m[2][2] - m[1][2] * m[2][1],
+        -(m[1][0] * m[2][2] - m[1][2] * m[2][0]),
+        m[1][0] * m[2][1] - m[1][1] * m[2][0]],
+
+        [-(m[0][1] * m[2][2] - m[0][2] * m[2][1]),
+        m[0][0] * m[2][2] - m[0][2] * m[2][0],
+        -(m[0][0] * m[2][1] - m[0][1] * m[2][0])],
+
+        [m[0][1] * m[1][2] - m[0][2] * m[1][1],
+        -(m[0][0] * m[1][2] - m[0][2] * m[1][0]),
+        m[0][0] * m[1][1] - m[0][1] * m[1][0]]]
 
     adj = [[cof[j][i] for j in range(3)] for i in range(3)]
 
@@ -136,14 +130,14 @@ def inverse_matrix_3x3(m):
     return inv
 
 
-def generate_key_matrix():
+def generate_key_matrix() -> Matrix:
     while True:
         m = [[random.randint(0, MOD - 1) for _ in range(3)] for _ in range(3)]
         if is_invertable_matrix(m):
             return m
 
 
-def encrypt_hill(text, key):
+def encrypt_hill(text, key) -> str:
     text = pad_text(text)
     nums = text_to_nums(text)
     blocks = split_into_blocks(nums)
@@ -156,7 +150,7 @@ def encrypt_hill(text, key):
     return nums_to_text(result)
 
 
-def decrypt_hill(text, key):
+def decrypt_hill(text, key) -> str:
     text = clean_text(text)
     inv = inverse_matrix_3x3(key)
     nums = text_to_nums(text)
@@ -170,7 +164,7 @@ def decrypt_hill(text, key):
     return nums_to_text(result)
 
 
-def generate_recurrent_keys(k1, k2, count):
+def generate_recurrent_keys(k1, k2, count) -> list[Matrix]:
     keys = [k1, k2]
 
     while len(keys) < count:
@@ -179,7 +173,7 @@ def generate_recurrent_keys(k1, k2, count):
     return keys
 
 
-def encrypt_recurrent_hill(test, k1, k2):
+def encrypt_recurrent_hill(test, k1, k2) -> str:
     text = pad_text(test)
     nums = text_to_nums(text)
     blocks = split_into_blocks(nums)
@@ -194,7 +188,7 @@ def encrypt_recurrent_hill(test, k1, k2):
     return nums_to_text(result)
 
 
-def decrypt_recurrent_hill(text, k1, k2):
+def decrypt_recurrent_hill(text, k1, k2) -> str:
     text = clean_text(text)
     nums = text_to_nums(text)
     blocks = split_into_blocks(nums)

@@ -2,12 +2,16 @@ from hill_core import (encrypt_hill, decrypt_hill,
                        encrypt_recurrent_hill, decrypt_recurrent_hill,
                        generate_key_matrix, is_invertable_matrix)
 
-def print_matrix(matrix):
+Matrix = list[list[int]]
+Vector = list[int]
+
+
+def print_matrix(matrix) -> None:
     for row in matrix:
         print(row)
 
 
-def input_matrix(name):
+def input_matrix(name) -> Matrix:
     print(f"Enter matrix {name} 3x3")
     matrix = []
 
@@ -25,7 +29,7 @@ def input_matrix(name):
     return matrix
 
 
-def get_key_matrix(name="K"):
+def get_key_matrix(name="K") -> Matrix:
     choice = input(f"Enter matrix {name} manually or generate? (1 - manually, 2 - generate): ")
 
     if choice == "1":
@@ -41,7 +45,7 @@ def get_key_matrix(name="K"):
     raise ValueError("Incorrect input")
 
 
-def hill_encrypt_mode():
+def hill_encrypt_mode() -> None:
     text = input("Enter open text: ")
     key = get_key_matrix("K")
     result = encrypt_hill(text, key)
@@ -50,7 +54,7 @@ def hill_encrypt_mode():
     print(result)
 
 
-def hill_decrypt_mode():
+def hill_decrypt_mode() -> None:
     text = input("Enter ciphertext: ")
     key = get_key_matrix("K")
     result = decrypt_hill(text, key)
@@ -59,7 +63,7 @@ def hill_decrypt_mode():
     print(result)
 
 
-def recurrent_encrypt_mode():
+def recurrent_encrypt_mode() -> None:
     text = input("Enter open text: ")
 
     k1 = get_key_matrix("K1")
@@ -71,7 +75,7 @@ def recurrent_encrypt_mode():
     print(result)
 
 
-def recurrent_decrypt_mode():
+def recurrent_decrypt_mode() -> None:
     text = input("Enter ciphertext: ")
 
     k1 = get_key_matrix("K1")
@@ -83,26 +87,20 @@ def recurrent_decrypt_mode():
     print(result)
 
 
-def demo_mode():
+def demo_mode() -> None:
     text = "ПРИВЕТМИР"
 
-    key = [
-        [6, 24, 1],
+    key = [[6, 24, 1],
         [13, 16, 10],
-        [20, 17, 15],
-    ]
+        [20, 17, 15]]
 
-    k1 = [
-        [6, 24, 1],
+    k1 = [[6, 24, 1],
         [13, 16, 10],
-        [20, 17, 15],
-    ]
+        [20, 17, 15]]
 
-    k2 = [
-        [5, 2, 1],
+    k2 = [[5, 2, 1],
         [1, 7, 3],
-        [2, 4, 19],
-    ]
+        [2, 4, 19]]
 
     print("Open text: ")
     print(text)
